@@ -130,8 +130,11 @@ opencli browser open https://example.com/target-page && opencli browser state
 # Interact to trigger API calls
 opencli browser click <N> && opencli browser network
 
-# Inspect specific API response
-opencli browser network --detail <index>
+# Narrow to the request you care about by the fields its body should have
+opencli browser network --filter author,text,likes
+
+# Inspect specific API response (key is the `key` field from the default JSON output)
+opencli browser network --detail <key>
 ```
 
 ## Step 4: Patch the Adapter
@@ -165,8 +168,8 @@ cat <RepairContext.adapter.sourcePath>
 
 **Wait condition update:**
 ```typescript
-// Before: await page.waitForSelector('.loading-spinner', { hidden: true })
-// After:  await page.waitForSelector('[data-loaded="true"]')
+// Before: await page.wait({ selector: '.loading-spinner', hidden: true })
+// After:  await page.wait({ selector: '[data-loaded="true"]' })
 ```
 
 ### Rules for Patching

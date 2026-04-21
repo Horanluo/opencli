@@ -1668,6 +1668,29 @@
   },
   {
     "site": "bilibili",
+    "name": "video",
+    "description": "Get Bilibili video metadata (title, author, duration, stats, etc.)",
+    "strategy": "cookie",
+    "browser": true,
+    "args": [
+      {
+        "name": "bvid",
+        "type": "str",
+        "required": true,
+        "positional": true,
+        "help": "BV ID, video URL, or b23.tv short link"
+      }
+    ],
+    "columns": [
+      "field",
+      "value"
+    ],
+    "type": "js",
+    "modulePath": "bilibili/video.js",
+    "sourceFile": "bilibili/video.js"
+  },
+  {
+    "site": "bilibili",
     "name": "user-videos",
     "description": "查看指定用户的投稿视频",
     "domain": "www.bilibili.com",
@@ -4118,6 +4141,12 @@
         "default": false,
         "required": false,
         "help": "Enable web search"
+      },
+      {
+        "name": "file",
+        "type": "str",
+        "required": false,
+        "help": "Attach a file (PDF, image, text) with the prompt"
       }
     ],
     "columns": [
@@ -16161,6 +16190,45 @@
     "type": "js",
     "modulePath": "twitter/trending.js",
     "sourceFile": "twitter/trending.js",
+    "navigateBefore": "https://x.com"
+  },
+  {
+    "site": "twitter",
+    "name": "tweets",
+    "description": "Fetch a Twitter user's most recent tweets (chronological, excludes pinned)",
+    "domain": "x.com",
+    "strategy": "cookie",
+    "browser": true,
+    "args": [
+      {
+        "name": "username",
+        "type": "string",
+        "required": true,
+        "positional": true,
+        "help": "Twitter screen name (with or without @)"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": 20,
+        "required": false,
+        "help": "Max tweets to return"
+      }
+    ],
+    "columns": [
+      "author",
+      "created_at",
+      "is_retweet",
+      "text",
+      "likes",
+      "retweets",
+      "replies",
+      "views",
+      "url"
+    ],
+    "type": "js",
+    "modulePath": "twitter/tweets.js",
+    "sourceFile": "twitter/tweets.js",
     "navigateBefore": "https://x.com"
   },
   {
